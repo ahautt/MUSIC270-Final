@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MUSIC 270 Final Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <p class="semester">FALL 2026</p>
+        <h1>MUSIC 270 Final Project</h1>
+        <h3>Ainsley Haut</h3>
+        <p class="subtitle">A Collection of Three Remixes</p>
+    </header>
+
+    <section class="song">
+
+        <p class="track-number">TRACK 01</p>
+
+        <h2>Reckless Driving Remix</h2>
+
+        <p class="description">
+            A house-inspired reinterpretation of Reckless Driving,
+            combining emotional vocals with electronic instrumentation,
+            rhythmic bass, and percussion.
+        </p>
+
+        <div class="credits">
+            <p>
+                <strong>Original Music & Lyrics</strong><br>
+                Lizzy McAlpine ft. Ben Kessler.
+                <a href="https://www.youtube.com/results?search_query=Lizzy+McAlpine+Reckless+Driving" target="_blank">
+                    "Reckless Driving."
+                </a>
+                (2022).
+            </p>
+
+            <p>
+                <strong>Production Inspiration</strong><br>
+                Jigitz.
+                <a href="https://music.apple.com/us/song/1791950831" target="_blank">
+                    "Tell You Straight."
+                </a>
+                (2025).
+            </p>
+        </div>
+
+        <button class="play-icon" aria-label="Play Reckless Driving">
+            🚙
+        </button>
+
+        <p class="play-label">Click to play</p>
+
+        <audio preload="metadata">
+            <source src="audio/Reckless Driving Remix.wav" type="audio/wav">
+        </audio>
+
+        <div class="player">
+            <input class="progress" type="range" min="0" max="100" value="0" aria-label="Playback position">
+
+            <div class="time">
+                <span class="current-time">0:00</span>
+                <span class="duration">--:--</span>
+            </div>
+        </div>
+
+    </section>
+
+
+    <section class="song">
+
+        <p class="track-number">TRACK 02</p>
+
+        <h2>Moon So High Remix</h2>
+
+        <p class="description">
+            An electronic reinterpretation of Moon So High,
+            incorporating layered synths, rhythmic bass, and
+            atmospheric effects to create a dreamy dance track.
+        </p>
+
+        <div class="credits">
+            <p>
+                <strong>Original Music & Lyrics</strong><br>
+                Remi Wolf ft. John Mayer.
+                <a href="https://www.youtube.com/watch?v=B0SWBX6kHx4" target="_blank">
+                    "Moon So High."
+                </a>
+                (2026).
+            </p>
+
+            <p>
+                <strong>Production Inspiration</strong><br>
+                Jigitz.
+                <a href="https://www.youtube.com/results?search_query=Jigitz+Make+Believe" target="_blank">
+                    "Make Believe."
+                </a>
+                (2024).
+            </p>
+        </div>
+
+        <button class="play-icon" aria-label="Play Moon So High">
+            🌙
+        </button>
+
+        <p class="play-label">Click to play</p>
+
+        <audio preload="metadata">
+            <source src="audio/Moon So High Remix.wav" type="audio/wav">
+        </audio>
+
+        <div class="player">
+            <input class="progress" type="range" min="0" max="100" value="0" aria-label="Playback position">
+
+            <div class="time">
+                <span class="current-time">0:00</span>
+                <span class="duration">--:--</span>
+            </div>
+        </div>
+
+    </section>
+
+
+    <section class="song">
+
+        <p class="track-number">TRACK 03</p>
+
+        <h2>Jingle Bells Remix</h2>
+
+        <p class="description">
+            A playful electronic take on a traditional holiday song,
+            combining the recognizable Jingle Bells melody with
+            layered bells, synths, bass, and percussion.
+        </p>
+
+        <div class="credits">
+            <p>
+                <strong>Original Music & Lyrics</strong><br>
+                James Lord Pierpont.
+                <a href="https://www.loc.gov/search/?q=James+Lord+Pierpont+Jingle+Bells" target="_blank">
+                    "Jingle Bells."
+                </a>
+                (1857).
+            </p>
+
+            <p>
+                <strong>Production Inspiration</strong><br>
+                RUN-DMC.
+                <a href="https://www.youtube.com/results?search_query=RUN+DMC+Christmas+in+Hollis" target="_blank">
+                    "Christmas in Hollis."
+                </a>
+                (1987).
+            </p>
+        </div>
+
+        <button class="play-icon" aria-label="Play Jingle Bells">
+            🔔
+        </button>
+
+        <p class="play-label">Click to play</p>
+
+        <audio preload="metadata">
+            <source src="audio/Jingle Bells Remix.wav" type="audio/wav">
+        </audio>
+
+        <div class="player">
+            <input class="progress" type="range" min="0" max="100" value="0" aria-label="Playback position">
+
+            <div class="time">
+                <span class="current-time">0:00</span>
+                <span class="duration">--:--</span>
+            </div>
+        </div>
+
+    </section>
+
+
+    <footer>
+        <p><strong>Remixed and produced by Ainsley Haut</strong></p>
+        <p>Hamilton College | MUSIC 270 | Fall 2026</p>
+        <p>
+            Created for educational purposes.
+            Original music and lyrics belong to their
+            respective rights holders.
+        </p>
+    </footer>
+
+
+    <script>
+
+        function formatTime(seconds) {
+            if (!Number.isFinite(seconds)) {
+                return "--:--";
+            }
+
+            const minutes = Math.floor(seconds / 60);
+            const remaining = Math.floor(seconds % 60);
+
+            return minutes + ":" + String(remaining).padStart(2, "0");
+        }
+
+        document.querySelectorAll(".song").forEach(section => {
+
+            const audio = section.querySelector("audio");
+            const icon = section.querySelector(".play-icon");
+            const label = section.querySelector(".play-label");
+            const progress = section.querySelector(".progress");
+            const currentTime = section.querySelector(".current-time");
+            const duration = section.querySelector(".duration");
+
+            icon.addEventListener("click", () => {
+                if (audio.paused) {
+                    audio.play().catch(() => {
+                        label.textContent = "Unable to play audio";
+                    });
+                } else {
+                    audio.pause();
+                }
+            });
+
+            audio.addEventListener("play", () => {
+
+                document.querySelectorAll("audio").forEach(other => {
+                    if (other !== audio) {
+                        other.pause();
+                    }
+                });
+
+                icon.classList.add("playing");
+                label.textContent = "Click to pause";
+                icon.setAttribute("aria-label", "Pause song");
+            });
+
+            audio.addEventListener("pause", () => {
+                icon.classList.remove("playing");
+                label.textContent = "Click to play";
+                icon.setAttribute("aria-label", "Play song");
+            });
+
+            function updateDuration() {
+                duration.textContent = formatTime(audio.duration);
+            }
+
+            audio.addEventListener("loadedmetadata", updateDuration);
+            audio.addEventListener("durationchange", updateDuration);
+            updateDuration();
+
+            audio.addEventListener("timeupdate", () => {
+                if (Number.isFinite(audio.duration) && audio.duration > 0) {
+                    progress.value = (audio.currentTime / audio.duration) * 100;
+                }
+                currentTime.textContent = formatTime(audio.currentTime);
+            });
+
+            progress.addEventListener("input", () => {
+                if (Number.isFinite(audio.duration)) {
+                    audio.currentTime = (progress.value / 100) * audio.duration;
+                }
+            });
+
+            audio.addEventListener("ended", () => {
+                audio.currentTime = 0;
+                progress.value = 0;
+                icon.classList.remove("playing");
+                label.textContent = "Click to play";
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
